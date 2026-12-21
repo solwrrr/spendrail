@@ -1,0 +1,19 @@
+{
+  "name": "spendrail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Programmable spend rails for Stellar: pull-based subscriptions and one-link allowances enforced inside Soroban __check_auth.",
+  "scripts": {
+    "build:contract": "cd contracts/spendrail-vault && STELLAR_CLI_VERSION=30.0.0 cargo build --release --target wasm32v1-none",
+    "test:contract": "cd contracts/spendrail-vault && cargo test -- --nocapture",
+    "deploy:testnet": "node scripts/deploy-testnet.mjs",
+    "verify:testnet": "node scripts/verify-testnet.mjs",
+    "dev": "pnpm --dir web dev",
+    "build:web": "pnpm --dir web build",
+    "demo": "pnpm --dir web dev --host 0.0.0.0 --port 5173"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

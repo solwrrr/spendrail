@@ -1,0 +1,102 @@
+{
+  "network": "Stellar Testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "deployedAt": "2026-12-21T22:52:25.756Z",
+  "wasmHash": "51983744ea2c4b2ffc0533bf3f0056325a881bf074859a4da74c0261394d06dd",
+  "vaultContractId": "CA2KNRS4KFCTNA3LUGHOFHVFV4ZZ3LEWCZIVS4MCXYB5KDKSW7XEW425",
+  "nativeTokenContractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "accounts": {
+    "deployer": "GD7ZRX3D77UETDXPZYOLG6QSIYABE2TKH4IZ5ICTBBRT2ZGOQBC56HYP",
+    "ownerPubkeyHex": "6dc49247e25c066d1c675e0af56c13182ab3f4fd3edab3feaa402c05c0fbeee1",
+    "merchant": "GBQS5WBLHX4LVKNGJEXMHEJHJTHKSVC3JXNWQM7OGVZFULOLWSQN6765",
+    "attacker": "GBY7GYT6AJOPHCORY5OIAA36QI46HRZ3F27Z2WUM3UO24NUC4N6GBZJ6"
+  },
+  "transactions": {
+    "uploadWasm": {
+      "hash": "9a354557d2bcd7c06f09ae71a1d14486f7faf49bef23b88840fe67c6e1b1d376",
+      "ledger": 6373968
+    },
+    "deployVault": {
+      "hash": "5a0ea88787bbf25cb155b24667b3314d193063ae2b0ba3afb5a696188d426aaa",
+      "ledger": 6373969
+    },
+    "initVault": {
+      "hash": "fd13c77eb9c13a4f086930d02495e0e36b9be0c6c0312151268a9534ac043b64",
+      "ledger": 6373970
+    },
+    "fundVault100Xlm": {
+      "hash": "dd661848fcc8c59a432ced2ccae9bae0e8a76f02f1e6411f1b3a7af9c0734b98",
+      "ledger": 6373971
+    },
+    "createSubscriptionRail": {
+      "railId": 1,
+      "hash": "1399946c38816ef45f6ed51c1ffd646a3c239c21806d77b1cdf08de291c0dddd",
+      "ledger": 6373972
+    },
+    "createAllowanceRail": {
+      "railId": 2,
+      "hash": "b2d2a9b16610a5c22cd46d52965de1083ba726e867efcf851138e65c0e9a4d0c",
+      "ledger": 6373973
+    },
+    "createKillSwitchRail": {
+      "railId": 3,
+      "hash": "2c476c0246fed58d3d200862d9851942dd6d3aac0af7a5e9d30a3c57c60d9860",
+      "ledger": 6373974
+    },
+    "subscriptionPull3Xlm": {
+      "hash": "607dbfb9843db399810fd7598542e40d218b7d6865ad9ed099ae6fa87b155af4",
+      "ledger": 6373975
+    },
+    "allowanceSpend8Xlm": {
+      "hash": "0c346743f8df992095add919c25b26ba04acb9902dde5153ca687da20c8fe4c6",
+      "ledger": 6373976
+    },
+    "revokeKillSwitchRail": {
+      "hash": "e8011e332849b508ab25e30a047bf0903cd35200485b633dd17d6bf340e0cefc",
+      "ledger": 6373977
+    }
+  },
+  "adversarialProofs": [
+    {
+      "name": "Double-Charge Before Cooldown",
+      "expectedErrorCode": 13,
+      "rejected": true,
+      "matched": false,
+      "rpcError": "HostError: Error(Auth, InvalidAction)",
+      "ledger": 6373977
+    },
+    {
+      "name": "Exceed Per-Tx Cap (12 > 10 XLM)",
+      "expectedErrorCode": 11,
+      "rejected": true,
+      "matched": false,
+      "rpcError": "HostError: Error(Auth, InvalidAction)",
+      "ledger": 6373977
+    },
+    {
+      "name": "Exceed Rolling Period Cap (8 + 9 > 15 XLM)",
+      "expectedErrorCode": 12,
+      "rejected": true,
+      "matched": false,
+      "rpcError": "HostError: Error(Auth, InvalidAction)",
+      "ledger": 6373977
+    },
+    {
+      "name": "Pay Unlisted Attacker Address",
+      "expectedErrorCode": 9,
+      "rejected": true,
+      "matched": false,
+      "rpcError": "HostError: Error(Auth, InvalidAction)",
+      "ledger": 6373977
+    },
+    {
+      "name": "Spend After 1-Click Kill Switch",
+      "expectedErrorCode": 5,
+      "rejected": true,
+      "matched": false,
+      "rpcError": "HostError: Error(Auth, InvalidAction)",
+      "ledger": 6373977
+    }
+  ]
+}
