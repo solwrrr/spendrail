@@ -4,6 +4,8 @@
 
 Built for **Stellar Hacks: Full Orbit (Dec 2026)**.
 
+**Live Demo:** https://solwrrr.github.io/spendrail/
+
 > **Give an app, contractor, or AI agent a budget — never your keys.**
 > Even if a merchant, session link, or agent runtime is completely compromised, Stellar rejects every overspend, double-charge, unauthorized token, or unlisted recipient inside `__check_auth` before funds ever move.
 

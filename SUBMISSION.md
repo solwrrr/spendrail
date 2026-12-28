@@ -14,8 +14,8 @@ https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail
 ## GitHub Repo URL
 `https://github.com/solwrrr/spendrail`
 
-## Live Demo URL (Optional)
-*(Optional: paste deployed Vercel / Cloudflare Pages / Cloud Run URL if you host `web/dist`)*
+## Live Demo URL
+`https://solwrrr.github.io/spendrail/`
 
 ## Detailed Description (Markdown)
 

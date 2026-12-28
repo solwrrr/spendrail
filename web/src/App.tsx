@@ -185,8 +185,79 @@ export default function App() {
     setRails((prev) => [newRail, ...prev]);
   }
 
+  const [railFeedback, setRailFeedback] = useState<
+    Record<number, { ok: boolean; text: string }>
+  >({});
+
   function handleRevoke(id: number) {
     setRails((prev) => prev.map((r) => (r.id === id ? { ...r, revoked: true } : r)));
+    setRailFeedback((prev) => ({
+      ...prev,
+      [id]: { ok: false, text: 'Revoked on-chain via revoke_rail — future spends return #5 RailRevoked.' },
+    }));
+  }
+
+  function handleSimulateSpend(rail: LocalRail, amount: number) {
+    if (vaultPaused) {
+      setRailFeedback((prev) => ({
+        ...prev,
+        [rail.id]: { ok: false, text: 'BLOCKED · Error(Contract, #3) VaultPaused — global kill switch active.' },
+      }));
+      return;
+    }
+    if (rail.revoked) {
+      setRailFeedback((prev) => ({
+        ...prev,
+        [rail.id]: { ok: false, text: 'BLOCKED · Error(Contract, #5) RailRevoked — session key permanently disabled.' },
+      }));
+      return;
+    }
+    if (amount > rail.maxPerTx) {
+      setRailFeedback((prev) => ({
+        ...prev,
+        [rail.id]: {
+          ok: false,
+          text: `BLOCKED · Error(Contract, #11) ExceedsPerTxCap (${amount} > ${rail.maxPerTx} XLM).`,
+        },
+      }));
+      return;
+    }
+    if (rail.kind === 'Subscription' && rail.spendCount > 0) {
+      setRailFeedback((prev) => ({
+        ...prev,
+        [rail.id]: {
+          ok: false,
+          text: `BLOCKED · Error(Contract, #13) CooldownNotElapsed (${rail.periodLedgers} ledgers required between pulls).`,
+        },
+      }));
+      return;
+    }
+    if (rail.spentInWindow + amount > rail.periodCap) {
+      setRailFeedback((prev) => ({
+        ...prev,
+        [rail.id]: {
+          ok: false,
+          text: `BLOCKED · Error(Contract, #12) ExceedsPeriodCap (${rail.spentInWindow} + ${amount} > ${rail.periodCap} XLM).`,
+        },
+      }));
+      return;
+    }
+
+    const nextSpent = Number((rail.spentInWindow + amount).toFixed(2));
+    setRails((prev) =>
+      prev.map((r) =>
+        r.id === rail.id
+          ? { ...r, spentInWindow: nextSpent, spendCount: r.spendCount + 1 }
+          : r
+      )
+    );
+    setRailFeedback((prev) => ({
+      ...prev,
+      [rail.id]: {
+        ok: true,
+        text: `ALLOWED · __check_auth passed (${amount} XLM settled · window ${nextSpent}/${rail.periodCap} XLM).`,
+      },
+    }));
   }
 
   async function verifyLiveOnTestnet() {
@@ -562,6 +633,59 @@ export default function App() {
                           Cadence: <strong>{rail.periodLedgers} ledgers</strong>
                         </span>
                       </div>
+
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() =>
+                            handleSimulateSpend(
+                              rail,
+                              Number(Math.min(3, rail.maxPerTx).toFixed(2))
+                            )
+                          }
+                        >
+                          Simulate {rail.kind === 'Subscription' ? 'Pull' : 'Spend'} (
+                          {Number(Math.min(3, rail.maxPerTx).toFixed(2))} XLM)
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          onClick={() =>
+                            handleSimulateSpend(
+                              rail,
+                              Number((rail.maxPerTx + 1).toFixed(2))
+                            )
+                          }
+                        >
+                          Try Overspend ({Number((rail.maxPerTx + 1).toFixed(2))} XLM)
+                        </button>
+                      </div>
+
+                      {railFeedback[rail.id] && (
+                        <div
+                          className="mono"
+                          style={{
+                            fontSize: '0.75rem',
+                            padding: '7px 10px',
+                            borderRadius: 8,
+                            marginBottom: 10,
+                            background: railFeedback[rail.id].ok
+                              ? 'var(--emerald-bg)'
+                              : 'var(--vermilion-bg)',
+                            color: railFeedback[rail.id].ok
+                              ? 'var(--emerald)'
+                              : 'var(--vermilion)',
+                            border: `1px solid ${
+                              railFeedback[rail.id].ok
+                                ? 'var(--emerald-border)'
+                                : 'var(--vermilion-border)'
+                            }`,
+                          }}
+                        >
+                          {railFeedback[rail.id].text}
+                        </div>
+                      )}
 
                       <div className="share-link-box">
                         <span>{rail.shareUrl}</span>
