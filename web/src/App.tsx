@@ -796,6 +796,12 @@ export default function App() {
                     VERBATIM STELLAR TESTNET RPC SIMULATION RESPONSE:
                   </div>
                   <div className="rpc-output">{selectedAttack.rpcError}</div>
+                  <p className="mono" style={{ fontSize: '0.7rem', color: '#a8a29e', margin: '10px 0 0', lineHeight: 1.5 }}>
+                    Soroban&apos;s host wraps custom <code>__check_auth</code> contract errors as{' '}
+                    <code>Error(Auth, InvalidAction)</code> at the RPC boundary; exact inner error
+                    codes (<code>#{selectedAttack.expectedErrorCode} {attackMeta.symbol}</code>) are
+                    asserted in <code>pnpm test:contract</code>.
+                  </p>
                 </div>
               )}
             </div>
